@@ -1,0 +1,15 @@
+@use "@/shared/breakpoints" as bp;
+
+.preview {
+  @supports (grid-template-rows: subgrid) {
+    @media (width > bp.$sm) {
+      display: grid;
+      grid-row: 2 / -2;
+      grid-template-rows: subgrid;
+    }
+  }
+}
+
+.full > li:last-child {
+  border: 0;
+}

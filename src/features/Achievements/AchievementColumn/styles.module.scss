@@ -1,0 +1,103 @@
+@use "@/shared/breakpoints" as bp;
+
+.achCol {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-row: 1 / -1;
+
+  @supports (grid-template-rows: subgrid) {
+    @media (width > bp.$sm) {
+      grid-template-rows: subgrid;
+    }
+  }
+}
+
+.achColTitle {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.achToggle {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--color-text-dim);
+
+  [aria-hidden] {
+    font-size: 1rem;
+    transition: transform var(--duration-fast) var(--ease-quiet);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-text);
+
+    [aria-hidden] {
+      transform: translateX(0.25rem);
+    }
+  }
+}
+
+:global(html):has(.achDialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.achDialog {
+  width: min(48rem, 100% - 2rem);
+  max-height: 85vh;
+  max-height: 85dvh;
+  margin: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+  color: var(--color-text);
+  background: var(--color-background);
+  border: 1px solid var(--color-border-strong);
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    background: rgb(0 0 0 / 55%);
+    backdrop-filter: blur(4px);
+  }
+}
+
+.dialogHead {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block: 1rem;
+  background: inherit;
+  border-bottom: 1px solid var(--color-border);
+
+  h3 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.1rem, 4vw, 1.5rem);
+    line-height: 1.2;
+  }
+
+  button {
+    flex: 0 0 44px;
+    height: 44px;
+    border: 1px solid var(--color-border);
+    font-size: 1.5rem;
+    line-height: 1;
+
+    &:hover {
+      border-color: var(--color-border-strong);
+    }
+  }
+}

@@ -22,7 +22,19 @@ export const worksI18n: Record<Language, any> = {
         alt: "Форма авторизации",
         title: "Сервис аутентификации",
         description:
-          "Open-source сервис аутентификации для интеграции в приложения на стеке Django + React. Предоставляет готовую основу для авторизации пользователей и ускоряет разработку новых проектов.",
+          "Open-source сервис аутентификации для интеграции в приложения на стеке Django и React. Предоставляет готовую основу для авторизации пользователей и ускоряет разработку новых проектов.",
+      },
+      beegame: {
+        alt: "Главная страница Beegame с примером игры",
+        title: "Beegame",
+        description:
+          "Платформа позволяет сотрудникам без навыков программирования создавать WebView-игры по текстовому описанию. Одна из двух языковых моделей (LLM) развёрнута на собственном сервере, вторая доступна по API-токену. Beegame не является официальным продуктом Beeline.",
+      },
+      digest: {
+        alt: "Главная страница Digests со схемой отбора новостей",
+        title: "Digests",
+        description:
+          "Корпоративная платформа для подготовки ежедневных дайджестов. Материалы из согласованных источников отбираются по темам, заданным для каждой группы сотрудников. Digests не является официальным продуктом «Интер РАО».",
       },
     } satisfies Record<WorkId, WorkTranslation>,
   },
@@ -46,7 +58,19 @@ export const worksI18n: Record<Language, any> = {
         alt: "Login form",
         title: "Authentication Service",
         description:
-          "An open-source authentication service designed for seamless integration into Django + React applications. It provides a reusable authentication foundation, accelerating the development of new projects.",
+          "An open-source authentication service designed for seamless integration into applications built with Django and React. It provides a reusable authentication foundation, accelerating the development of new projects.",
+      },
+      beegame: {
+        alt: "Beegame homepage showing a sample game",
+        title: "Beegame",
+        description:
+          "A platform that enables non-technical staff to create WebView games from text prompts. It supports two large language models (LLMs), one self-hosted and the other accessed via an API token. Beegame is not an official Beeline product.",
+      },
+      digest: {
+        alt: "Digests homepage showing how news articles are selected",
+        title: "Digests",
+        description:
+          "An enterprise platform that compiles daily digests for employee groups. It selects articles from approved sources based on the topics specified for each group. Digests is not an official Inter RAO product.",
       },
     } satisfies Record<WorkId, WorkTranslation>,
   },

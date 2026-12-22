@@ -10,7 +10,7 @@ export const experienceI18n: Record<Language, any> = {
       freelance: {
         title: "Freelance Full-stack Engineer",
         description:
-          "Проектирование и разработка веб-приложений полного цикла: от архитектуры баз данных и Backend API до создания пользовательских интерфейсов и развертывания программных решений.",
+          "Работа с веб-приложениями по отдельным заказам, включая проектирование схем баз данных, интеграцию новых API и вёрстку веб-страниц.",
       },
     } satisfies Record<ExperienceId, ExperienceTranslation>,
   },
@@ -22,7 +22,7 @@ export const experienceI18n: Record<Language, any> = {
       freelance: {
         title: "Freelance Full-stack Engineer",
         description:
-          "Architected and deployed end-to-end web applications, encompassing database design, robust backend API development, responsive user interfaces, and cloud-based application deployment.",
+          "Project-based work on web applications, including database schema design, integration of new APIs and implementation of web page layouts.",
       },
     } satisfies Record<ExperienceId, ExperienceTranslation>,
   },

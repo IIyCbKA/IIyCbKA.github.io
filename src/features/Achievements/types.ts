@@ -1,11 +1,17 @@
-export type AchievementSectionId = "research" | "competitions";
+export type AchievementSectionId = "research" | "achievements";
 
 export type AchievementId =
+  | "sprint"
+  | "coderun"
+  | "scholarship"
+  | "icpc"
   | "philosophy"
   | "quines"
   | "economy"
   | "proxy"
   | "dbms"
+  | "addressing"
+  | "django"
   | "aros"
   | "hackathon"
   | "rucode"
@@ -23,5 +29,9 @@ export type AchievementData = {
 
 export type AchievementTranslation = {
   title: string;
+  shortTitle?: string;
   description: string;
+  publication?: string;
 };
+
+export type LocalizedAchievement = AchievementData & AchievementTranslation;

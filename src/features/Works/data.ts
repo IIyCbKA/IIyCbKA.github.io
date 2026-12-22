@@ -1,5 +1,11 @@
 import { type WorkData } from "./types";
-import { AuthImg, EducationImg, GrpAiImg } from "@/assets/images";
+import {
+  AuthImg,
+  BeeGameImg,
+  EducationImg,
+  GrpAiImg,
+  NewsDigestImg,
+} from "@/assets/images";
 
 export const WORKS: WorkData[] = [
   {
@@ -16,5 +22,15 @@ export const WORKS: WorkData[] = [
     id: "auth",
     image: AuthImg,
     tags: ["React", "Django", "Celery", "Redux", "PostgreSQL"],
+  },
+  {
+    id: "beegame",
+    image: BeeGameImg,
+    tags: ["React", "TypeScript", "Django", "Celery", "Playwright", "HTML5"],
+  },
+  {
+    id: "digest",
+    image: NewsDigestImg,
+    tags: ["React", "TypeScript", "Django", "Celery", "PostgreSQL", "pgvector"],
   },
 ];

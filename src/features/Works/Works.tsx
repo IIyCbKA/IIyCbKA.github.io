@@ -13,7 +13,12 @@ export default function Works(): React.ReactElement {
   const t = getWorksI18n(language);
 
   return (
-    <Reveal as={"section"} className={shared.section} id={"works"}>
+    <Reveal
+      as={"section"}
+      className={shared.section}
+      id={"works"}
+      threshold={0}
+    >
       <div className={shared.sectionHead}>
         <span className={shared.sectionLabel}>{t.label}</span>
         <h2 className={shared.sectionHeadline}>{t.headline}</h2>

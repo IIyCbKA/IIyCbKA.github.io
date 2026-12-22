@@ -1,4 +1,4 @@
-export type WorkId = "education" | "grp" | "auth";
+export type WorkId = "education" | "grp" | "auth" | "beegame" | "digest";
 
 export type WorkData = {
   id: WorkId;
