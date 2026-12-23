@@ -10,16 +10,23 @@ export default function Hero(): React.ReactElement {
   const language = usePreferencesStore((s) => s.language);
 
   const t = getHeroI18n(language);
-  const typedText = useTypewriter(t.typewriter);
+  const titleRef = React.useRef<HTMLHeadingElement>(null);
+  const typedText = useTypewriter(t.typewriter, titleRef);
 
   return (
     <section className={styles.hero} id="hero">
       <div className={styles.heroInner}>
         <div>
           <div className={styles.heroLabel}>{t.label}</div>
-          <h1 className={styles.heroTitle}>
+          <h1
+            ref={titleRef}
+            className={styles.heroTitle}
+            aria-label={t.typewriter[0]}
+          >
             <span>{typedText}</span>
-            <span className={styles.cursor}>▌</span>
+            <span className={styles.cursor} aria-hidden="true">
+              ▌
+            </span>
           </h1>
           <p className={styles.heroSub}>{t.sub}</p>
           <div className={styles.heroCta}>

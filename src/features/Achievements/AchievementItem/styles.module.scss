@@ -3,43 +3,55 @@
 .achItem {
   --hover-shift: 0.5rem;
 
-  display: grid;
-  grid-template-columns: 60px 1fr;
-  gap: 1.5rem;
   padding-block: 1.5rem;
   padding-inline-end: var(--hover-shift);
   border-bottom: 1px solid var(--color-border);
 
+  @media (max-width: bp.$xs) {
+    padding-block: 1.25rem;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--color-border-strong);
+    }
+  }
+}
+
+.achContent {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  gap: 1.5rem;
+
   @media (max-width: bp.$md) {
-    grid-template-columns: 50px 1fr;
+    grid-template-columns: 50px minmax(0, 1fr);
     gap: 1rem;
   }
 
   @media (max-width: bp.$xs) {
     grid-template-columns: 1fr;
     gap: 0.5rem;
-    padding-block: 1.25rem;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .achContent {
+    transition: transform var(--duration-normal) var(--ease-quiet);
   }
 
-  @media (hover: hover) {
-    > * {
-      transition: transform var(--duration-normal) var(--ease-quiet);
-    }
+  dialog[open] .achContent {
+    will-change: transform;
+  }
 
-    &:hover {
-      border-color: var(--color-border-strong);
-
-      > * {
-        transform: translateX(var(--hover-shift));
-      }
-    }
+  .achItem:hover .achContent {
+    transform: translateX(var(--hover-shift));
   }
 }
 
 .achYear {
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  color: var(--color-text-faint);
+  color: var(--color-text-dim);
   letter-spacing: 0.05em;
 }
 

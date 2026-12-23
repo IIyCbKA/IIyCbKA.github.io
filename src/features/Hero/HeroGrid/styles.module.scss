@@ -3,6 +3,7 @@
 .heroGrid {
   position: absolute;
   inset: 0;
+  content-visibility: auto;
   overflow: hidden;
   isolation: isolate;
   transform-style: preserve-3d;

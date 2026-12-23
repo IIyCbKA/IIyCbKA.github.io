@@ -43,7 +43,7 @@ function createTileStyles(
   };
 }
 
-export default function HeroGrid(): React.ReactElement {
+function HeroGrid(): React.ReactElement {
   return (
     <div className={styles.heroGrid}>
       {Array.from({ length: HERO_ROWS }, (_, row) =>
@@ -75,3 +75,5 @@ export default function HeroGrid(): React.ReactElement {
     </div>
   );
 }
+
+export default React.memo(HeroGrid);

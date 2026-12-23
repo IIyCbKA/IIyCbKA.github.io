@@ -1,11 +1,17 @@
 import React from "react";
 
-export function useTypewriter(phrases: string[]): string {
+export function useTypewriter(
+  phrases: string[],
+  target: React.RefObject<HTMLElement | null>,
+): string {
   const [text, setText] = React.useState("");
 
   React.useEffect(() => {
-    if (!phrases.length) return;
+    const element = target.current;
+    if (!element || !phrases.length) return;
 
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
     let phraseIdx = 0;
     let charIdx = 0;
     let deleting = false;
@@ -40,13 +46,34 @@ export function useTypewriter(phrases: string[]): string {
       }
     };
 
+    const sync = () => {
+      window.clearTimeout(timer);
+      if (reducedMotion.matches) {
+        setText(phrases[0]);
+        phraseIdx = 0;
+        charIdx = phrases[0].length;
+        deleting = true;
+      } else if (visible && !document.hidden) {
+        timer = window.setTimeout(tick, 0);
+      }
+    };
+
     setText("");
-    timer = window.setTimeout(tick, 0);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(element);
+    reducedMotion.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
 
     return () => {
-      if (timer) window.clearTimeout(timer);
+      window.clearTimeout(timer);
+      observer.disconnect();
+      reducedMotion.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
     };
-  }, [phrases]);
+  }, [phrases, target]);
 
   return text;
 }
