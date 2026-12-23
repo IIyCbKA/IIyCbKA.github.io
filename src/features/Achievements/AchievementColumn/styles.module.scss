@@ -67,14 +67,14 @@
   overscroll-behavior: contain;
 
   &::backdrop {
-    background: rgb(0 0 0 / 55%);
-    backdrop-filter: blur(4px);
+    background: rgb(0 0 0 / 65%);
   }
 }
 
 .dialogHead {
   position: sticky;
   top: 0;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;

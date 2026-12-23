@@ -7,13 +7,8 @@
   grid-template-columns: 60px 1fr;
   gap: 1.5rem;
   padding-block: 1.5rem;
-  padding-inline-start: 0;
   padding-inline-end: var(--hover-shift);
   border-bottom: 1px solid var(--color-border);
-  transition:
-    padding-inline-start 400ms var(--ease-quiet),
-    padding-inline-end 400ms var(--ease-quiet),
-    border-color 300ms var(--ease-quiet);
 
   @media (max-width: bp.$md) {
     grid-template-columns: 50px 1fr;
@@ -26,16 +21,17 @@
     padding-block: 1.25rem;
   }
 
-  &:hover {
-    padding-inline-start: var(--hover-shift);
-    padding-inline-end: 0;
-    border-color: var(--color-border-strong);
-  }
+  @media (hover: hover) {
+    > * {
+      transition: transform var(--duration-normal) var(--ease-quiet);
+    }
 
-  @media (hover: none) {
     &:hover {
-      padding-inline-start: 0;
-      padding-inline-end: var(--hover-shift);
+      border-color: var(--color-border-strong);
+
+      > * {
+        transform: translateX(var(--hover-shift));
+      }
     }
   }
 }

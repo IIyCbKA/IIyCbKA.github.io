@@ -1,6 +1,4 @@
-import { Language, Theme } from "./types";
-
-let themeTimer: number | undefined;
+import type { Language, Theme } from "./types";
 
 export function getBrowserLanguage(): Language {
   if (typeof window === "undefined") return "en";
@@ -19,18 +17,4 @@ export function getBrowserTheme(): Theme {
   return window.matchMedia?.("(prefers-color-scheme: dark)").matches
     ? "dark"
     : "light";
-}
-
-export function animateThemeTransition() {
-  if (typeof document === "undefined") return;
-
-  document.body.classList.add("themeTransitioning");
-
-  if (themeTimer) {
-    window.clearTimeout(themeTimer);
-  }
-
-  themeTimer = window.setTimeout(() => {
-    document.body.classList.remove("themeTransitioning");
-  }, 700);
 }

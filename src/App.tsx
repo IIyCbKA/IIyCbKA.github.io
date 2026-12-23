@@ -23,9 +23,17 @@ export default function App(): React.ReactElement {
     document.documentElement.lang = language;
   }, [language]);
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.documentElement.style.colorScheme = theme;
+
+    for (const animation of document.getAnimations()) {
+      if (
+        animation instanceof CSSTransition &&
+        animation.transitionProperty.endsWith("color")
+      ) {
+        animation.finish();
+      }
+    }
   }, [theme]);
 
   return (

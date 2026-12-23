@@ -1,65 +1,5 @@
 @use "./colors" as colors;
 
-@property --color-background {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: colors.$dark-background;
-}
-
-@property --color-surface {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: colors.$dark-surface;
-}
-
-@property --color-surface-strong {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: colors.$dark-surface-strong;
-}
-
-@property --color-text {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: colors.$dark-text;
-}
-
-@property --color-text-strong {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: colors.$dark-text-strong;
-}
-
-@property --color-text-dim {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: colors.$dark-text-dim;
-}
-
-@property --color-text-faint {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: colors.$dark-text-faint;
-}
-
-@property --color-border {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: colors.$dark-border;
-}
-
-@property --color-border-strong {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: colors.$dark-border-strong;
-}
-
-@property --color-header-background {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: colors.$dark-header-background;
-}
-
 @mixin darkTheme {
   color-scheme: dark;
 
@@ -100,37 +40,15 @@
 
 :root {
   @include darkTheme;
-
-  transition-property:
-    --color-background,
-    --color-surface,
-    --color-surface-strong,
-    --color-text,
-    --color-text-strong,
-    --color-text-dim,
-    --color-text-faint,
-    --color-border,
-    --color-border-strong,
-    --color-header-background;
-
-  transition-duration: var(--duration-theme, 0.4s);
-  transition-timing-function: var(--ease-quiet, ease);
 }
 
-[data-theme='dark'] {
-  @include darkTheme;
-}
-
-[data-theme='light'] {
+:root[data-theme='light'] {
   @include lightTheme;
 }
 
-[data-theme='system'] {
-  @include darkTheme;
-}
-
 @media (prefers-color-scheme: light) {
-  [data-theme='system'] {
+  :root:not([data-theme]),
+  :root[data-theme='system'] {
     @include lightTheme;
   }
 }

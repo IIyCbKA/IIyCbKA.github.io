@@ -5,5 +5,5 @@ export type PreferencesState = {
   language: Language;
   theme: Theme;
   setLanguage: (lang: Language) => void;
-  setTheme: (theme: Theme) => void;
+  toggleTheme: () => void;
 };

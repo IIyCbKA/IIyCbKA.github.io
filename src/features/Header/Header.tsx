@@ -15,15 +15,11 @@ export default function Header(): React.ReactElement {
   const setLanguage = usePreferencesStore((s) => s.setLanguage);
 
   const theme = usePreferencesStore((s) => s.theme);
-  const setTheme = usePreferencesStore((s) => s.setTheme);
+  const toggleTheme = usePreferencesStore((s) => s.toggleTheme);
 
   const scrollY = useUiStore((s) => s.scrollY);
 
   const t = getHeaderI18n(language);
-
-  const toggleTheme = () => {
-    setTheme(theme === "dark" ? "light" : "dark");
-  };
 
   const ThemeIcon = theme === "dark" ? Moon : Sun;
 
