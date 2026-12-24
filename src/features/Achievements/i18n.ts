@@ -36,7 +36,7 @@ export const achievementsI18n: Record<Language, AchievementsTranslation> = {
       coderun: {
         title: "Яндекс CodeRun Snow Challenge",
         description:
-          "Победитель соревнования по алгоритмическому программированию. 2-е место в рейтинге C++, решены все 10 задач.",
+          "Победитель соревнования по алгоритмическому программированию. 2-е место в рейтинге C++.",
       },
       scholarship: {
         title: "Стипендия Правительства Российской Федерации",
@@ -56,12 +56,12 @@ export const achievementsI18n: Record<Language, AchievementsTranslation> = {
       rucode: {
         title: "RuCode",
         description:
-          "Призёр международного чемпионата по алгоритмическому программированию RuCode среди более чем 400 участников.",
+          "Призёр в составе команды «ПОВТАС» международного чемпионата по алгоритмическому программированию RuCode среди более чем 400 команд.",
       },
       hackathon: {
         title: "Хакатон «Text»",
         description:
-          "Призёр хакатона по разработке модели машинного обучения для автоматической оценки текстовых ответов студентов.",
+          "Призёр в составе команды «OMG» хакатона по разработке модели машинного обучения для автоматической оценки текстовых ответов студентов.",
       },
       aros: {
         title: "Всероссийская олимпиада школьников по информатике",
@@ -150,7 +150,7 @@ export const achievementsI18n: Record<Language, AchievementsTranslation> = {
       coderun: {
         title: "Yandex CodeRun Snow Challenge",
         description:
-          "Winner of the algorithmic programming competition. Ranked second in C++ with all 10 problems solved.",
+          "Winner of the algorithmic programming competition. Ranked second in C++.",
       },
       scholarship: {
         title: "Russian Government Scholarship",
@@ -170,12 +170,12 @@ export const achievementsI18n: Record<Language, AchievementsTranslation> = {
       rucode: {
         title: "RuCode",
         description:
-          "Prize winner in the RuCode International Algorithmic Programming Competition out of 400+ participants.",
+          "Won a prize with Team POVTAS at the RuCode International Algorithmic Programming Competition, which drew more than 400 teams.",
       },
       hackathon: {
         title: "Text Hackathon",
         description:
-          "Prize winner in a machine learning hackathon for developing an automated student essay grading model.",
+          "Won a hackathon prize with Team OMG for developing a machine learning model that automatically grades students’ written answers.",
       },
       aros: {
         title: "Russian National Olympiad in Informatics",
